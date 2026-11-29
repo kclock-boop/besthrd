@@ -1,4 +1,4 @@
-# ㈜애니토이 심층진단 1차 회의
+# ㈜애니토이 심층진단 회의
 
 - [발표자료 열기](https://besthrd.netlify.app/)
 - [협의사항 작성 · GitHub 이슈 #1](https://github.com/kclock-boop/besthrd/issues/1)
