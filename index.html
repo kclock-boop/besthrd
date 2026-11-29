@@ -24,11 +24,11 @@ h1,h2,h3{color:var(--ink);line-height:1.27;letter-spacing:-.045em}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 .welcome-banner{background:linear-gradient(100deg,#f9f4ea,#fffdf7 49%,#edf4fa);border-bottom:1px solid #e5d8c7}
 .welcome-inner{display:grid;justify-items:center;padding-block:clamp(10px,1.4vw,18px)}
-.welcome-card{position:relative;isolation:isolate;display:grid;place-items:center;width:min(100%,520px);aspect-ratio:2.25;min-height:124px;margin:0;padding:14px;overflow:hidden;border-radius:14px;background:#503d2e}
+.welcome-card{position:relative;isolation:isolate;display:grid;place-items:center;width:min(100%,520px);aspect-ratio:2.25;min-height:146px;margin:0;padding:14px;overflow:hidden;border-radius:14px;background:#503d2e}
 .welcome-scene,.welcome-picture,.welcome-card::after{position:absolute;inset:0;width:100%;height:100%}
 .welcome-scene{z-index:-2;overflow:hidden}
-.welcome-picture{object-fit:cover;object-position:50% 52%;animation:welcome-camera 10s ease-in-out infinite paused}
-.welcome-depth{mask-image:radial-gradient(ellipse 48% 100% at 77% 53%,#000 28%,#000d 50%,transparent 88%);animation-name:welcome-foreground}
+.welcome-picture{object-fit:cover;object-position:50% 45%;animation:welcome-camera 10s ease-in-out infinite paused}
+.welcome-depth{mask-image:radial-gradient(ellipse 57% 91% at 72% 79%,#000 28%,#000d 50%,transparent 88%);animation-name:welcome-foreground}
 .welcome-card[data-motion="playing"] .welcome-picture{animation-play-state:running}
 @keyframes welcome-camera{
   0%,100%{transform:perspective(950px) translate3d(0,0,0) scale(1.025)}
@@ -42,9 +42,10 @@ h1,h2,h3{color:var(--ink);line-height:1.27;letter-spacing:-.045em}
 }
 .welcome-card::after{content:"";z-index:-1;background:linear-gradient(180deg,#1c130b16,#1c130ba8 43%,#1c130bbb 56%,#1c130b18)}
 .welcome-message{color:#fff;text-align:center;font-size:clamp(19px,3vw,31px);font-weight:850;line-height:1.35;letter-spacing:-.035em;text-shadow:0 2px 4px #120d0ad9}
-.welcome-motion{position:absolute;right:9px;bottom:9px;min-height:30px;padding:4px 9px;border:1px solid #fff7;border-radius:6px;background:#19120de8;color:#fff;font-size:12px;font-weight:750;line-height:1.35}
-.welcome-motion:hover{background:#19120d}
-.welcome-motion:focus-visible{outline-color:#fff;outline-offset:2px}
+.welcome-controls{position:absolute;right:9px;bottom:9px;display:flex;gap:6px}
+.welcome-controls button{min-height:30px;padding:4px 9px;border:1px solid #fff7;border-radius:6px;background:#19120de8;color:#fff;font-size:12px;font-weight:750;line-height:1.35}
+.welcome-controls button:hover{background:#19120d}
+.welcome-controls button:focus-visible{outline-color:#fff;outline-offset:2px}
 @media print{.welcome-banner{display:none}}
 .hero{color:#eaf1fc;background:linear-gradient(115deg,#0e2542,#14294d 48%);position:relative;isolation:isolate;padding:clamp(30px,3.3vw,43px) 0 clamp(28px,3vw,39px);overflow:hidden}
 .hero-picture,.hero::after{position:absolute;inset:0 0 0 auto;width:min(49%,500px);height:100%;z-index:-1}
@@ -167,10 +168,14 @@ footer a{color:var(--mint)}
   <div class="wrap welcome-inner">
     <figure class="welcome-card" id="welcome-card">
       <div class="welcome-scene" id="welcome-scene">
-        <img class="welcome-picture" src="assets/wooden-hearts.png" width="724" height="481" alt="실에 매달린 나무 하트 세 개">
-        <img class="welcome-picture welcome-depth" src="assets/wooden-hearts.png" width="724" height="481" alt="" aria-hidden="true">
+        <img class="welcome-picture" src="assets/fireplace-welcome.png" width="1214" height="808" alt="벽난로 앞의 빨간 머그잔과 팝콘">
+        <img class="welcome-picture welcome-depth" src="assets/fireplace-welcome.png" width="1214" height="808" alt="" aria-hidden="true">
       </div>
-      <button class="welcome-motion" id="welcome-motion" type="button" aria-controls="welcome-scene" hidden>재생</button>
+      <audio id="welcome-carol" src="assets/jingle-bells.wav" preload="none" loop></audio>
+      <div class="welcome-controls">
+        <button id="welcome-music" type="button" aria-controls="welcome-carol" hidden>캐롤 재생</button>
+        <button id="welcome-motion" type="button" aria-controls="welcome-scene" hidden>화면 재생</button>
+      </div>
       <figcaption class="welcome-message">&quot;김영심, 김예진&quot; 환영합니다!!</figcaption>
     </figure>
   </div>
@@ -340,7 +345,7 @@ const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 function setWelcomeMotion(playing) {
   welcomeCard.dataset.motion = playing ? 'playing' : 'paused';
-  motionButton.textContent = playing ? '일시정지' : '재생';
+  motionButton.textContent = playing ? '화면 일시정지' : '화면 재생';
   motionButton.setAttribute('aria-label', playing ? '원근 효과 일시정지' : '원근 효과 재생');
 }
 
@@ -348,6 +353,34 @@ motionButton.addEventListener('click', () => setWelcomeMotion(welcomeCard.datase
 motionPreference.addEventListener('change', (event) => setWelcomeMotion(!event.matches));
 setWelcomeMotion(!motionPreference.matches);
 motionButton.hidden = false;
+
+const carol = document.getElementById('welcome-carol');
+const musicButton = document.getElementById('welcome-music');
+carol.volume = 0.35;
+
+function updateCarolControl() {
+  musicButton.textContent = carol.paused ? '캐롤 재생' : '캐롤 끄기';
+}
+
+async function playCarol() {
+  try {
+    await carol.play();
+  } catch (error) {
+    updateCarolControl();
+    if (error.name !== 'NotAllowedError' && error.name !== 'AbortError') {
+      musicButton.textContent = '캐롤 다시 재생';
+    }
+  }
+}
+
+carol.addEventListener('play', updateCarolControl);
+carol.addEventListener('pause', updateCarolControl);
+musicButton.addEventListener('click', () => {
+  if (carol.paused) playCarol();
+  else carol.pause();
+});
+musicButton.hidden = false;
+playCarol();
 
 const printButton = document.getElementById('print');
 printButton.addEventListener('click', () => window.print());
