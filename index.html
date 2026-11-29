@@ -154,6 +154,13 @@ main{padding:20px 0 56px}
 .issue .factor{color:var(--accent);font-size:12px;font-weight:800;display:block;margin-bottom:4px}
 .issue p{font-size:14px}
 .issue .evidence{margin-top:5px;color:var(--muted);font-size:13px}
+.training-specs{margin-top:24px}
+.training-specs h3{margin:0 0 10px;font-size:20px}
+.training-specs details{margin:8px 0;border:1px solid var(--line);border-radius:12px;background:#f5f8fb}
+.training-specs summary{padding:12px 16px;cursor:pointer;font-weight:700;color:var(--ink)}
+.training-specs details[open] summary{border-bottom:1px solid var(--line)}
+.training-spec-image{display:block;max-width:660px;margin:12px auto;padding:0 12px}
+.training-spec-image img{display:block;width:100%;height:auto}
 .discussion{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none;counter-reset:discussions}
 .discussion li{padding:15px 16px;background:#f6f9fc;border:1px solid var(--line);border-radius:11px;counter-increment:discussions}
 .discussion h3{font-size:17px;margin:0 0 6px}
@@ -214,7 +221,7 @@ footer a{color:var(--mint)}
         <li><a class="program-link" href="#diagnosis"><span class="program-icon" aria-hidden="true">◎</span><span><strong class="program-name">심층진단 컨설팅 소개</strong><span class="program-description">1·2차 회의 절차와 과제 도출 기준</span></span><span class="program-action" aria-hidden="true">열기 ›</span></a></li>
         <li><a class="program-link" href="#gilbert"><span class="program-icon" aria-hidden="true">⊞</span><span><strong class="program-name">길버트 행동공학 모형</strong><span class="program-description">작업환경과 개인 수행 조건의 여섯 요인</span></span><span class="program-action" aria-hidden="true">열기 ›</span></a></li>
         <li><a class="program-link" href="#anytoy"><span class="program-icon" aria-hidden="true">◈</span><span><strong class="program-name">㈜애니토이 소개</strong><span class="program-description">시험장비, 로봇 자동화와 AI 사전검토</span></span><span class="program-action" aria-hidden="true">열기 ›</span></a></li>
-        <li><a class="program-link" href="#issues"><span class="program-icon" aria-hidden="true">≋</span><span><strong class="program-name">애니토이 진단 가설</strong><span class="program-description">역량차원 2개와 작업환경차원 3개</span></span><span class="program-action" aria-hidden="true">열기 ›</span></a></li>
+        <li><a class="program-link" href="#issues"><span class="program-icon" aria-hidden="true">≋</span><span><strong class="program-name">애니토이 진단 가설</strong><span class="program-description">역량차원 2개와 작업환경차원 3개 · 훈련과정 명세서</span></span><span class="program-action" aria-hidden="true">열기 ›</span></a></li>
         <li><a class="program-link" href="#discussion"><span class="program-icon" aria-hidden="true">✎</span><span><strong class="program-name">기타 토의사항</strong><span class="program-description">대표 사례, 자료 제공 범위와 2차 회의 일정</span></span><span class="program-action" aria-hidden="true">열기 ›</span></a></li>
       </ul>
     </nav>
@@ -345,6 +352,27 @@ footer a{color:var(--mint)}
       </article>
     </div>
     <p class="note">AI 활용 방안 검토 시 데이터 관리 담당자, 외부 AI 도구에 입력할 수 있는 자료 범위, 결과 검토 책임자도 함께 확인합니다.</p>
+    <section class="training-specs" aria-labelledby="training-specs-title">
+      <h3 id="training-specs-title">훈련과정 명세서</h3>
+      <details name="training-spec-level" open>
+        <summary>초급 · LLM 기반 경영관리 업무자동화 실무</summary>
+        <a class="training-spec-image" href="assets/training-specs/beginner.png" target="_blank" rel="noopener">
+          <img src="assets/training-specs/beginner.png" width="641" height="711" loading="lazy" alt="초급 훈련과정 명세서 원본 보기 (새 탭)">
+        </a>
+      </details>
+      <details name="training-spec-level">
+        <summary>중급 · AI 기반 프로젝트·HW개발·현장업무 자동화 실무</summary>
+        <a class="training-spec-image" href="assets/training-specs/intermediate.png" target="_blank" rel="noopener">
+          <img src="assets/training-specs/intermediate.png" width="637" height="685" loading="lazy" alt="중급 훈련과정 명세서 원본 보기 (새 탭)">
+        </a>
+      </details>
+      <details name="training-spec-level">
+        <summary>고급 · AI 기반 통합업무 플랫폼 구축 및 현장 PoC 실무</summary>
+        <a class="training-spec-image" href="assets/training-specs/advanced.png" target="_blank" rel="noopener">
+          <img src="assets/training-specs/advanced.png" width="649" height="681" loading="lazy" alt="고급 훈련과정 명세서 원본 보기 (새 탭)">
+        </a>
+      </details>
+    </section>
   </section>
 
   <section id="discussion" class="sheet" aria-labelledby="discussion-title">
