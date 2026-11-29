@@ -84,6 +84,11 @@ main{padding:36px 0 58px}
 .discussion h3{font-size:17px;margin:0 0 6px}
 .discussion h3::before{content:counter(discussions) ". ";color:var(--accent)}
 .discussion p{font-size:14px}
+.meeting-notes{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.meeting-notes a{display:inline-block;background:var(--accent);color:#fff;border-radius:8px;padding:8px 13px;text-decoration:none;font-size:14px;font-weight:800}
+.meeting-notes a:hover{background:#0b4c43}
+.meeting-notes span{font-size:13px;color:var(--muted)}
+@media print{.meeting-notes{display:none}}
 footer{background:var(--deep);color:#c8d8e7;padding:20px 0;font-size:13px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 footer a{color:var(--mint)}
@@ -215,6 +220,10 @@ footer a{color:var(--mint)}
       <li><h3>2차 회의와 성과지표</h3><p>자료 확인 기한과 2차 회의 일정을 합의하고, 자료 검색시간·재시험 공수·이력 기록 완결률 중 측정 가능한 지표를 고릅니다.</p></li>
     </ol>
     <div class="callout"><strong>첫 질문</strong> · “최근 프로젝트에서 다시 설계하거나 다시 시험해야 했던 실제 사례 한 건을, 발생 시점부터 함께 볼 수 있을까요?”</div>
+    <div class="meeting-notes">
+      <a href="https://github.com/kclock-boop/besthrd/issues/1" target="_blank" rel="noopener">GitHub에서 협의사항 작성</a>
+      <span>공개 이슈 · 외부 공유가 가능한 내용만 기록합니다.</span>
+    </div>
   </section>
 </main>
 
