@@ -23,9 +23,12 @@ h1,h2,h3{color:var(--ink);line-height:1.27;letter-spacing:-.045em}
 .skip:focus{transform:none}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 .welcome-banner{background:linear-gradient(100deg,#f9f4ea,#fffdf7 49%,#edf4fa);border-bottom:1px solid #e5d8c7}
-.welcome-inner{display:flex;align-items:center;justify-content:center;gap:clamp(12px,2vw,23px);padding-block:7px}
-.welcome-picture{display:block;flex:none;width:clamp(66px,10vw,130px);height:auto;border-radius:9px}
-.welcome-message{color:#51342a;font-size:clamp(19px,3vw,31px);font-weight:850;line-height:1.35;letter-spacing:-.035em}
+.welcome-inner{display:grid;justify-items:center;padding-block:clamp(10px,1.4vw,18px)}
+.welcome-card{position:relative;isolation:isolate;display:grid;place-items:center;width:min(100%,520px);aspect-ratio:2.25;min-height:124px;margin:0;padding:14px;overflow:hidden;border-radius:14px;background:#503d2e}
+.welcome-picture,.welcome-card::after{position:absolute;inset:0;width:100%;height:100%}
+.welcome-picture{z-index:-2;object-fit:cover;object-position:50% 52%}
+.welcome-card::after{content:"";z-index:-1;background:linear-gradient(180deg,#1c130b16,#1c130ba8 43%,#1c130bbb 56%,#1c130b18)}
+.welcome-message{color:#fff;text-align:center;font-size:clamp(19px,3vw,31px);font-weight:850;line-height:1.35;letter-spacing:-.035em;text-shadow:0 2px 4px #120d0ad9}
 @media print{.welcome-banner{display:none}}
 .hero{color:#eaf1fc;background:linear-gradient(115deg,#0e2542,#14294d 48%);position:relative;isolation:isolate;padding:clamp(30px,3.3vw,43px) 0 clamp(28px,3vw,39px);overflow:hidden}
 .hero-picture,.hero::after{position:absolute;inset:0 0 0 auto;width:min(49%,500px);height:100%;z-index:-1}
@@ -146,8 +149,10 @@ footer a{color:var(--mint)}
 <a class="skip" href="#main">본문으로 이동</a>
 <div class="welcome-banner">
   <div class="wrap welcome-inner">
-    <img class="welcome-picture" src="assets/wooden-hearts.png" width="724" height="481" alt="실에 매달린 나무 하트 세 개">
-    <p class="welcome-message">&quot;김영심, 김예진&quot; 고맙슴니더</p>
+    <figure class="welcome-card">
+      <img class="welcome-picture" src="assets/wooden-hearts.png" width="724" height="481" alt="실에 매달린 나무 하트 세 개">
+      <figcaption class="welcome-message">&quot;김영심, 김예진&quot; 환영합니다!!</figcaption>
+    </figure>
   </div>
 </div>
 <header class="hero">
