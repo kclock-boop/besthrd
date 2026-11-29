@@ -74,6 +74,7 @@ main{padding:20px 0 56px}
 .programs{display:grid;gap:9px;list-style:none;padding:0;margin:0}
 .program-link{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:13px;padding:12px 14px;background:white;color:var(--ink);border:1px solid var(--line);border-radius:13px;text-decoration:none;min-height:69px;box-shadow:0 2px 4px #12345306}
 .program-link:hover{border-color:#7cb3bd;background:#fbfefe;box-shadow:0 3px 9px #1a456113}
+.program-link[aria-expanded="true"]{border-color:#52968f;background:#e8f6f2;box-shadow:inset 3px 0 var(--accent)}
 .program-icon{display:grid;place-items:center;width:35px;height:35px;border-radius:9px;background:var(--icon-bg,#dff1ec);color:var(--icon-fg,#0d6057);font:800 19px/1 "Segoe UI Symbol","Malgun Gothic",sans-serif}
 .programs li:nth-child(2) .program-icon{--icon-bg:#e5edfd;--icon-fg:#244f91}
 .programs li:nth-child(3) .program-icon{--icon-bg:#f0eafb;--icon-fg:#65469a}
@@ -107,7 +108,7 @@ main{padding:20px 0 56px}
 .section-no{font-size:15px;font-weight:900;color:var(--accent);font-variant-numeric:tabular-nums}
 .section-title h2{font-size:clamp(25px,4vw,43px)}
 .section-back{margin-left:auto;color:var(--muted);font-size:13px;font-weight:700;white-space:nowrap}
-@media print{.section-back{display:none}}
+@media print{.section-back{display:none}.sheet[hidden]{display:block!important}}
 .intro{max-width:50em;font-size:clamp(15px,1.7vw,18px);margin-bottom:21px}
 .cards,.steps,.dual{display:grid;gap:12px}
 .cards,.steps{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -242,7 +243,7 @@ footer a{color:var(--mint)}
     </aside>
   </div>
 
-  <div class="materials-title">
+  <div class="materials-title" id="materials-title">
     <h2>발표자료</h2>
   </div>
   <section id="clinic" class="sheet" aria-labelledby="clinic-title">
@@ -389,15 +390,38 @@ const queryInput = document.getElementById('agenda-query');
 const result = document.getElementById('search-result');
 const jump = document.getElementById('agenda-jump');
 const programTitle = document.getElementById('programs-title');
+const materialsTitle = document.getElementById('materials-title');
 const programs = Array.from(document.querySelectorAll('.program-link'), (link) => {
   const programName = link.querySelector('.program-name').textContent;
   const section = document.querySelector(link.hash);
+  const heading = section.querySelector('h2');
+  heading.tabIndex = -1;
+  link.setAttribute('aria-controls', section.id);
   jump.add(new Option(programName, link.hash));
   return {
+    link,
+    section,
+    heading,
+    action: link.querySelector('.program-action'),
     card: link.closest('li'),
     text: (link.textContent + ' ' + section.textContent).toLowerCase(),
   };
 });
+
+function showSelectedAgenda() {
+  const selected = programs.find((program) => program.link.hash === location.hash);
+  for (const program of programs) {
+    const expanded = program === selected;
+    program.section.hidden = !expanded;
+    program.link.setAttribute('aria-expanded', String(expanded));
+    program.action.textContent = expanded ? '열림' : '열기 ›';
+  }
+  materialsTitle.hidden = !selected;
+  if (selected) {
+    selected.heading.focus({ preventScroll: true });
+    materialsTitle.scrollIntoView();
+  }
+}
 
 function filterAgenda() {
   const query = queryInput.value.trim().toLowerCase();
@@ -419,9 +443,12 @@ agendaSearch.addEventListener('submit', (event) => {
   programTitle.scrollIntoView();
 });
 jump.addEventListener('change', () => {
-  if (jump.value) location.hash = jump.value;
+  if (jump.value === location.hash) showSelectedAgenda();
+  else if (jump.value) location.hash = jump.value;
   jump.value = '';
 });
+window.addEventListener('hashchange', showSelectedAgenda);
+showSelectedAgenda();
 agendaSearch.hidden = false;
 jump.hidden = false;
 </script>
