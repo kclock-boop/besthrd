@@ -79,7 +79,8 @@ main{padding:20px 0 56px}
 .programs li:nth-child(3) .program-icon{--icon-bg:#f0eafb;--icon-fg:#65469a}
 .programs li:nth-child(4) .program-icon{--icon-bg:#fff0d9;--icon-fg:#824a08}
 .programs li:nth-child(5) .program-icon{--icon-bg:#ddf1f5;--icon-fg:#16576e}
-.programs li:nth-child(6) .program-icon{--icon-bg:#e3effb;--icon-fg:#254e7c}
+.program-link[href="#ax-diagnosis"] .program-icon{--icon-bg:#fff0d9;--icon-fg:#824a08}
+.program-link[href="#discussion"] .program-icon{--icon-bg:#e3effb;--icon-fg:#254e7c}
 .program-name,.program-description{display:block}
 .program-name{font-size:16px;font-weight:850;line-height:1.36;letter-spacing:-.025em}
 .program-description{color:var(--muted);font-size:13px;line-height:1.48;margin-top:4px}
@@ -161,10 +162,8 @@ main{padding:20px 0 56px}
 .training-specs details[open] summary{border-bottom:1px solid var(--line)}
 .training-spec-image{display:block;max-width:660px;margin:12px auto;padding:0 12px}
 .training-spec-image img{display:block;width:100%;height:auto}
-.ax-diagnosis{margin-top:24px;border:1px solid var(--line);border-radius:12px;background:#f5f8fb}
-.ax-diagnosis summary{padding:12px 16px;cursor:pointer;color:var(--ink);font-weight:800}
-.ax-diagnosis[open] summary{border-bottom:1px solid var(--line)}
-.ax-diagnosis ul{margin:0;padding:8px 12px;list-style:none}
+.ax-diagnosis{margin:0;padding:8px 12px;list-style:none;border:1px solid var(--line);border-radius:12px;background:#f5f8fb}
+.ax-diagnosis li+li{border-top:1px solid var(--line)}
 .ax-diagnosis a{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;padding:10px 8px;color:var(--navy);font-weight:700}
 .ax-diagnosis a span{overflow-wrap:anywhere}
 .ax-diagnosis small{color:var(--muted);font-weight:600}
@@ -229,6 +228,7 @@ footer a{color:var(--mint)}
         <li><a class="program-link" href="#gilbert"><span class="program-icon" aria-hidden="true">⊞</span><span><strong class="program-name">길버트 행동공학 모형</strong><span class="program-description">작업환경과 개인 수행 조건의 여섯 요인</span></span><span class="program-action" aria-hidden="true">열기 ›</span></a></li>
         <li><a class="program-link" href="#anytoy"><span class="program-icon" aria-hidden="true">◈</span><span><strong class="program-name">㈜애니토이 소개</strong><span class="program-description">시험장비, 로봇 자동화와 AI 사전검토</span></span><span class="program-action" aria-hidden="true">열기 ›</span></a></li>
         <li><a class="program-link" href="#issues"><span class="program-icon" aria-hidden="true">≋</span><span><strong class="program-name">애니토이 진단 가설</strong><span class="program-description">역량차원 2개와 작업환경차원 3개 · 훈련과정 명세서</span></span><span class="program-action" aria-hidden="true">열기 ›</span></a></li>
+        <li><a class="program-link" href="#ax-diagnosis"><span class="program-icon" aria-hidden="true">📁</span><span><strong class="program-name">AX수준진단</strong><span class="program-description">AX·AI 컨설팅 PPT 자료 2개</span></span><span class="program-action" aria-hidden="true">열기 ›</span></a></li>
         <li><a class="program-link" href="#discussion"><span class="program-icon" aria-hidden="true">✎</span><span><strong class="program-name">기타 토의사항</strong><span class="program-description">대표 사례, 자료 제공 범위와 2차 회의 일정</span></span><span class="program-action" aria-hidden="true">열기 ›</span></a></li>
       </ul>
     </nav>
@@ -259,7 +259,7 @@ footer a{color:var(--mint)}
         <h2>1차 회의 현황</h2>
         <time class="date" datetime="2026-11-30">2026년 11월 30일 월요일</time>
         <div class="summary-items">
-          <a href="#programs-title"><span>회의 프로그램</span><strong>6개</strong></a>
+          <a href="#programs-title"><span>회의 프로그램</span><strong>7개</strong></a>
           <a href="#issues"><span>현장 확인 가설</span><strong>5개</strong></a>
           <a href="https://github.com/kclock-boop/besthrd/issues/1" target="_blank" rel="noopener"><span>협의사항 기록</span><strong>GitHub ↗</strong></a>
         </div>
@@ -380,17 +380,19 @@ footer a{color:var(--mint)}
         </a>
       </details>
     </section>
-    <details class="ax-diagnosis" id="ax-diagnosis">
-      <summary>AX수준진단</summary>
-      <ul>
-        <li><a href="assets/ax-diagnosis/ax-consulting-training.pptx" download="애니토이_종합_NoCode_VibeCoding_AX_컨설팅교육자료.pptx"><span>애니토이 종합 NoCode·VibeCoding AX 컨설팅 교육자료</span><small>PPTX 다운로드</small></a></li>
-        <li><a href="assets/ax-diagnosis/ai-consulting.pptx" download="애니토이_NoCode_VibeCoding_AI컨설팅자료.pptx"><span>애니토이 NoCode·VibeCoding AI 컨설팅 자료</span><small>PPTX 다운로드</small></a></li>
-      </ul>
-    </details>
+    <p class="note"><a href="#ax-diagnosis">AX수준진단 자료 열기 ›</a></p>
+  </section>
+
+  <section id="ax-diagnosis" class="sheet" aria-labelledby="ax-diagnosis-title">
+    <header class="section-title"><span class="section-no">06</span><h2 id="ax-diagnosis-title">AX수준진단</h2><a class="section-back" href="#programs-title">↑ 목차</a></header>
+    <ul class="ax-diagnosis">
+      <li><a href="assets/ax-diagnosis/ax-consulting-training.pptx" download="애니토이_종합_NoCode_VibeCoding_AX_컨설팅교육자료.pptx"><span>애니토이 종합 NoCode·VibeCoding AX 컨설팅 교육자료</span><small>PPTX 다운로드</small></a></li>
+      <li><a href="assets/ax-diagnosis/ai-consulting.pptx" download="애니토이_NoCode_VibeCoding_AI컨설팅자료.pptx"><span>애니토이 NoCode·VibeCoding AI 컨설팅 자료</span><small>PPTX 다운로드</small></a></li>
+    </ul>
   </section>
 
   <section id="discussion" class="sheet" aria-labelledby="discussion-title">
-    <header class="section-title"><span class="section-no">06</span><h2 id="discussion-title">기타 토의사항</h2><a class="section-back" href="#programs-title">↑ 목차</a></header>
+    <header class="section-title"><span class="section-no">07</span><h2 id="discussion-title">기타 토의사항</h2><a class="section-back" href="#programs-title">↑ 목차</a></header>
     <ol class="discussion">
       <li><h3>우선 성과와 범위</h3><p>최근 납기 지연, 품질 문제, 재작업 중 어느 이슈의 영향이 컸습니까? 대표 프로젝트와 대상 직무는 어디입니까?</p></li>
       <li><h3>실제 변경·재시험 사례</h3><p>다시 설계하거나 시험한 한 건을 골라, 문제 발생부터 변경 승인과 재시험까지 실제 순서대로 확인합니다.</p></li>
