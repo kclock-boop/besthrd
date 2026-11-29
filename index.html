@@ -22,10 +22,9 @@ h1,h2,h3{color:var(--ink);line-height:1.27;letter-spacing:-.045em}
 .skip{position:absolute;top:8px;left:12px;z-index:5;background:#fff;padding:8px 14px;transform:translateY(-160%)}
 .skip:focus{transform:none}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
-.welcome-card{position:relative;isolation:isolate;display:grid;place-items:center;width:min(100%,348px);aspect-ratio:2.38;min-height:146px;margin:clamp(0px,1.1vw,18px) 0 0;padding:12px;overflow:hidden;border-radius:10px;background:#503d2e}
-.welcome-scene,.welcome-picture,.welcome-card::after{position:absolute;inset:0;width:100%;height:100%}
-.welcome-scene{z-index:-2;overflow:hidden}
-.welcome-picture{object-fit:cover;object-position:50% 45%;animation:welcome-camera 10s ease-in-out infinite paused}
+.welcome-card{display:grid;grid-template-areas:"scene" "controls";justify-items:center;gap:9px;margin:0}
+.welcome-scene{grid-area:scene;position:relative;isolation:isolate;overflow:hidden;width:min(100%,224px);aspect-ratio:1;border-radius:50%;border:1px solid #dceef399;background:#503d2e}
+.welcome-picture{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:51% 50%;animation:welcome-camera 10s ease-in-out infinite paused}
 .welcome-depth{mask-image:radial-gradient(ellipse 57% 91% at 72% 79%,#000 28%,#000d 50%,transparent 88%);animation-name:welcome-foreground}
 .welcome-card[data-motion="playing"] .welcome-picture{animation-play-state:running}
 @keyframes welcome-camera{
@@ -38,14 +37,13 @@ h1,h2,h3{color:var(--ink);line-height:1.27;letter-spacing:-.045em}
   32%{transform:perspective(950px) translate3d(1.3%,-.6%,0) rotateY(-2.2deg) scale(1.072)}
   69%{transform:perspective(950px) translate3d(-1.15%,.5%,0) rotateY(2deg) scale(1.06)}
 }
-.welcome-card::after{content:"";z-index:-1;background:linear-gradient(180deg,#1c130b16,#1c130ba8 43%,#1c130bbb 56%,#1c130b18)}
-.welcome-message{color:#fff;text-align:center;font-size:clamp(18px,1.6vw,22px);font-weight:850;line-height:1.35;letter-spacing:-.035em;text-shadow:0 2px 4px #120d0ad9}
-.welcome-controls{position:absolute;right:9px;bottom:9px;display:flex;gap:6px}
+.welcome-message{grid-area:scene;align-self:end;z-index:1;margin-bottom:28px;padding:4px 9px;border-radius:7px;background:#19120dd9;color:#fff;text-align:center;font-size:14px;font-weight:800;line-height:1.3}
+.welcome-message span{display:block}
+.welcome-controls{grid-area:controls;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
 .welcome-controls button{min-height:30px;padding:4px 9px;border:1px solid #fff7;border-radius:6px;background:#19120de8;color:#fff;font-size:12px;font-weight:750;line-height:1.35}
 .welcome-controls button:hover{background:#19120d}
 .welcome-controls button:focus-visible{outline-color:#fff;outline-offset:2px}
 .hero{color:#eaf1fc;background:linear-gradient(115deg,#0e2542,#14294d 48%);position:relative;isolation:isolate;padding:clamp(30px,3.3vw,43px) 0 clamp(28px,3vw,39px);overflow:hidden}
-.hero-layout{display:grid;grid-template-columns:minmax(0,580px) minmax(0,348px);align-items:center;gap:clamp(18px,3vw,38px)}
 .hero-picture,.hero::after{position:absolute;inset:0 0 0 auto;width:min(35%,500px);height:100%;z-index:-1}
 .hero-picture{object-fit:cover;object-position:50% 49%}
 .hero::after{content:"";background:linear-gradient(90deg,#14294d 0%,#14294dcc 14%,#14294d33 48%,#14294d08 100%)}
@@ -88,6 +86,8 @@ main{padding:20px 0 56px}
 .search-result{margin:6px 0 9px;color:var(--muted);font-size:13px}
 .search-result:empty{margin:0}
 .summary-card{background:linear-gradient(125deg,#153760,#235667);color:#f0f8ff;border-radius:16px;position:relative;isolation:isolate;overflow:hidden;padding:20px 21px;box-shadow:0 8px 16px #183d5f21}
+.summary-card.welcome-panel{padding:12px}
+.meeting-summary{margin-top:18px}
 .summary-card::after{content:"";position:absolute;z-index:-1;top:-54px;right:-84px;width:235px;aspect-ratio:1;border-radius:50%;border:1px solid #d5f3fc30;box-shadow:0 0 0 20px #daeff415,0 0 0 43px #daeff40e}
 .summary-card h2{color:white;font-size:24px}
 .summary-card .date{display:block;margin:7px 0 14px;color:#e0effa}
@@ -156,10 +156,8 @@ footer{background:var(--deep);color:#c8d8e7;padding:20px 0;font-size:13px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 footer a{color:var(--mint)}
 @media(max-width:870px){.wrap{width:calc(100% - 44px)}.portal{gap:16px;grid-template-columns:minmax(0,1.5fr) minmax(240px,1fr)}.toolbar{grid-template-columns:minmax(0,1fr) auto auto}.portal-brand{display:none}.dual{grid-template-columns:1fr 1fr}}
-@media(max-width:720px){.hero-layout{grid-template-columns:1fr;gap:22px}.welcome-card{justify-self:center;margin:0}}
 @media(max-width:650px){.wrap{width:calc(100% - 28px)}.hero-picture,.hero::after{width:100%}.hero-picture{object-position:50% 49%}.hero::after{background:linear-gradient(90deg,#101f42ed 4%,#14294dbf 70%,#14294d80)}.toolbar{grid-template-columns:minmax(0,1fr) auto;gap:9px;margin-bottom:21px}.agenda-search{grid-column:1/-1}.jump{justify-self:start;min-width:0}.portal,.cards,.steps,.dual,.discussion{grid-template-columns:1fr}.portal{gap:20px;margin-bottom:26px}.sheet{padding:18px}.program-action{font-size:0}.program-action::after{content:"›";font-size:21px}.matrix th,.matrix td{padding:9px 5px;font-size:12px!important}.matrix th:first-child{width:18%}.section-title{gap:8px}.section-no{font-size:13px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media print{.hero-layout{display:block}.welcome-card{display:none}}
 @media print{@page{size:A4;margin:13mm}*{box-shadow:none!important}body{background:#fff;color:#16253a;font-size:10pt;line-height:1.45}.wrap{width:100%}.skip,.toolbar,.portal,.materials-title,.hero-picture,.hero::after,.hero-cta,footer{display:none}.hero{background:white;color:#16253a;border-bottom:2px solid #102742;padding:0 0 13px}h1{font-size:30pt;color:#102742}.eyebrow,.hero .lede,.date{color:#102742}.hero .lede{font-size:11pt;margin-top:8px}.hero-tools{margin-top:7px}main{padding:14px 0 0}.sheet{margin-bottom:10px;padding:14px;border-color:#c5d0da;border-radius:8px}.section-title{margin-bottom:8px}.section-title h2{font-size:19pt}.intro{font-size:10pt;margin-bottom:9px}.cards,.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.dual,.discussion{grid-template-columns:repeat(2,minmax(0,1fr))}.card,.step,.issue,.discussion li{padding:8px}.card h3,.step h3,.group h3{font-size:13pt}.card p,.step p,.issue p,.discussion p{font-size:9pt}.group h3,.matrix thead th{color:#102742;background:#e4edf3}.callout,.profile,.note,.refs{margin-top:7px;font-size:9pt}.card,.step,.issue,.discussion li,.matrix tr,.callout{break-inside:avoid}.section-title,.group h3{break-after:avoid}.matrix th,.matrix td{padding:7px 8px}.matrix tbody td{font-size:9pt}}
 </style>
 </head>
@@ -167,28 +165,14 @@ footer a{color:var(--mint)}
 <a class="skip" href="#main">본문으로 이동</a>
 <header class="hero">
   <img class="hero-picture" src="assets/winter-fireworks.png" alt="" fetchpriority="high">
-  <div class="wrap hero-layout">
-    <div>
-      <p class="eyebrow">㈜애니토이 · 2026년 능력개발클리닉</p>
-      <h1>심층진단 1차 회의</h1>
-      <p class="lede">최근 프로젝트의 자료 확인, 변경 대응, 재시험 과정을 함께 살펴봅니다.</p>
-      <div class="hero-tools">
-        <a class="hero-cta" href="#programs-title">회의 프로그램 보기 <span aria-hidden="true">↓</span></a>
-        <time class="date" datetime="2026-11-30">2026년 11월 30일 월요일</time>
-      </div>
+  <div class="wrap">
+    <p class="eyebrow">㈜애니토이 · 2026년 능력개발클리닉</p>
+    <h1>심층진단 1차 회의</h1>
+    <p class="lede">최근 프로젝트의 자료 확인, 변경 대응, 재시험 과정을 함께 살펴봅니다.</p>
+    <div class="hero-tools">
+      <a class="hero-cta" href="#programs-title">회의 프로그램 보기 <span aria-hidden="true">↓</span></a>
+      <time class="date" datetime="2026-11-30">2026년 11월 30일 월요일</time>
     </div>
-    <figure class="welcome-card" id="welcome-card">
-      <div class="welcome-scene" id="welcome-scene">
-        <img class="welcome-picture" src="assets/fireplace-welcome.png" width="1214" height="808" alt="벽난로 앞의 빨간 머그잔과 팝콘">
-        <img class="welcome-picture welcome-depth" src="assets/fireplace-welcome.png" width="1214" height="808" alt="" aria-hidden="true">
-      </div>
-      <audio id="welcome-carol" src="assets/jingle-bells.wav" preload="none" loop></audio>
-      <div class="welcome-controls">
-        <button id="welcome-music" type="button" aria-controls="welcome-carol" hidden>캐롤 재생</button>
-        <button id="welcome-motion" type="button" aria-controls="welcome-scene" hidden>화면 재생</button>
-      </div>
-      <figcaption class="welcome-message">&quot;김영심, 김예진&quot; 환영합니다!!</figcaption>
-    </figure>
   </div>
 </header>
 
@@ -221,16 +205,19 @@ footer a{color:var(--mint)}
       </ul>
     </nav>
 
-    <aside aria-label="회의 현황과 합의사항">
-      <div class="summary-card">
-        <h2>1차 회의 현황</h2>
-        <time class="date" datetime="2026-11-30">2026년 11월 30일 월요일</time>
-        <div class="summary-items">
-          <a href="#programs-title"><span>회의 프로그램</span><strong>6개</strong></a>
-          <a href="#issues"><span>현장 확인 가설</span><strong>5개</strong></a>
-          <a href="https://github.com/kclock-boop/besthrd/issues/1" target="_blank" rel="noopener"><span>협의사항 기록</span><strong>GitHub ↗</strong></a>
+    <aside aria-label="환영 카드와 회의 현황">
+      <figure class="summary-card welcome-panel welcome-card" id="welcome-card">
+        <div class="welcome-scene" id="welcome-scene">
+          <img class="welcome-picture" src="assets/fireplace-welcome.png" width="1214" height="808" alt="벽난로 앞의 빨간 머그잔과 팝콘">
+          <img class="welcome-picture welcome-depth" src="assets/fireplace-welcome.png" width="1214" height="808" alt="" aria-hidden="true">
         </div>
-      </div>
+        <audio id="welcome-carol" src="assets/jingle-bells.wav" preload="none" loop hidden></audio>
+        <div class="welcome-controls">
+          <button id="welcome-music" type="button" aria-controls="welcome-carol" hidden>캐롤 재생</button>
+          <button id="welcome-motion" type="button" aria-controls="welcome-scene" hidden>화면 재생</button>
+        </div>
+        <figcaption class="welcome-message"><span>&quot;김영심, 김예진&quot;</span> 환영합니다!!</figcaption>
+      </figure>
       <h2 class="side-title" id="agreements-title">오늘 합의할 사항</h2>
       <div class="side-card" aria-labelledby="agreements-title">
         <ol>
@@ -239,6 +226,15 @@ footer a{color:var(--mint)}
           <li>2차 회의 일정과 검증 범위</li>
         </ol>
         <a href="#discussion">토의 질문 보기 ›</a>
+      </div>
+      <div class="summary-card meeting-summary">
+        <h2>1차 회의 현황</h2>
+        <time class="date" datetime="2026-11-30">2026년 11월 30일 월요일</time>
+        <div class="summary-items">
+          <a href="#programs-title"><span>회의 프로그램</span><strong>6개</strong></a>
+          <a href="#issues"><span>현장 확인 가설</span><strong>5개</strong></a>
+          <a href="https://github.com/kclock-boop/besthrd/issues/1" target="_blank" rel="noopener"><span>협의사항 기록</span><strong>GitHub ↗</strong></a>
+        </div>
       </div>
     </aside>
   </div>
